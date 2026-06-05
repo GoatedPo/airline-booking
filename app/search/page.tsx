@@ -72,6 +72,13 @@ export default function SearchPage() {
 
   return (
     <main className="min-h-screen bg-slate-950 text-white p-10">
+      <a
+        href="/"
+        className="inline-block mb-6 rounded-xl bg-cyan-400 px-5 py-3 font-bold text-black shadow-[0_0_20px_#22d3ee] hover:scale-105 transition"
+      >
+        ← Home
+      </a>
+
       <h1 className="text-5xl font-bold text-cyan-300 mb-8">
         Flight Search Terminal
       </h1>
@@ -148,15 +155,21 @@ export default function SearchPage() {
                 </h3>
 
                 <p className="mb-2">Aircraft: {flight.aircraft}</p>
+
                 <p className="mb-2">
                   Route: {flight.origin} → {flight.destination}
                 </p>
+
                 <p className="mb-2">
                   Departure: {flight.departureDate} at {flight.departureTime}
                 </p>
+
                 <p className="mb-2">Arrival: {flight.arrivalTime}</p>
+
                 <p className="mb-2">Timezone: {flight.timezone}</p>
+
                 <p className="mb-2">Price: ${flight.price}</p>
+
                 <p className="mb-4">Seats Available: {flight.seats}</p>
 
                 <button

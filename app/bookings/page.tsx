@@ -27,9 +27,7 @@ export default function BookingsPage() {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        id,
-      }),
+      body: JSON.stringify({ id }),
     });
 
     const data = await res.json();
@@ -42,6 +40,13 @@ export default function BookingsPage() {
 
   return (
     <main className="min-h-screen bg-slate-950 text-white p-10">
+      <a
+        href="/"
+        className="inline-block mb-6 rounded-xl bg-cyan-400 px-5 py-3 font-bold text-black shadow-[0_0_20px_#22d3ee] hover:scale-105 transition"
+      >
+        ← Home
+      </a>
+
       <h1 className="text-5xl font-bold text-cyan-300 mb-8">
         My Bookings
       </h1>

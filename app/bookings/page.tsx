@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 
 export default function BookingsPage() {
   const [bookings, setBookings] = useState<any[]>([]);
+  const [searchText, setSearchText] = useState("");
+  const [searched, setSearched] = useState(false);
 
   async function loadBookings() {
     const res = await fetch("/api/bookings");
@@ -14,6 +16,15 @@ export default function BookingsPage() {
   useEffect(() => {
     loadBookings();
   }, []);
+
+  const filteredBookings = bookings.filter((booking) => {
+    const search = searchText.toLowerCase();
+
+    return (
+      booking.passengerName?.toLowerCase().includes(search) ||
+      booking.bookingReference?.toLowerCase().includes(search)
+    );
+  });
 
   async function cancelBooking(id: string) {
     const confirmDelete = confirm(
@@ -51,13 +62,38 @@ export default function BookingsPage() {
         My Bookings
       </h1>
 
-      {bookings.length === 0 ? (
+      <div className="mb-8 max-w-2xl rounded-2xl border border-cyan-400/30 bg-cyan-500/10 p-6">
+        <label className="block mb-2 font-bold text-cyan-300">
+          Find your booking
+        </label>
+
+        <input
+          type="text"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+          className="w-full rounded-lg border border-cyan-400/30 bg-slate-900 p-3 text-white mb-4"
+          placeholder="Enter passenger name or booking reference"
+        />
+
+        <button
+          onClick={() => setSearched(true)}
+          className="rounded-xl bg-cyan-400 px-6 py-3 font-bold text-black shadow-[0_0_20px_#22d3ee] hover:scale-105 transition"
+        >
+          Search Booking
+        </button>
+      </div>
+
+      {!searched ? (
         <div className="rounded-xl border border-cyan-400/30 bg-cyan-500/10 p-6">
-          <p>No bookings found.</p>
+          <p>Please enter your passenger name or booking reference to view your booking.</p>
+        </div>
+      ) : filteredBookings.length === 0 ? (
+        <div className="rounded-xl border border-red-400/40 bg-red-500/10 p-6">
+          <p>No matching bookings found.</p>
         </div>
       ) : (
         <div className="space-y-6">
-          {bookings.map((booking) => (
+          {filteredBookings.map((booking) => (
             <div
               key={booking._id}
               className="rounded-2xl border border-cyan-400/30 bg-cyan-500/10 p-6 shadow-[0_0_25px_rgba(34,211,238,0.25)]"
